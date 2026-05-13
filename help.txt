@@ -1,0 +1,43 @@
+********
+One-shot mode:
+
+python name_tool.py "Magic Portal"
+python name_tool.py "Cyber Quest" --vibe scifi --top 15
+python name_tool.py "Dragon Sword" --vibe fantasy --clusters --per-cluster 2
+
+********
+Save your favorite settings as defaults:
+
+python name_tool.py "test" --vibe fantasy --top 20 --phonetic composite --save-config
+
+********
+Using it as a library in your own code
+
+from name_generator import generate_names, print_results
+from config import GeneratorConfig
+
+# Use the config object
+cfg = GeneratorConfig(vibe="fantasy", top_n=10, phonetic_algorithm="composite")
+
+results = generate_names(
+    "Magic Portal",
+    vibe=cfg.vibe,
+    top_n=cfg.top_n,
+    phonetic_algorithm=cfg.phonetic_algorithm,
+    sample_size=cfg.sample_size,
+)
+print_results(results, source="Magic Portal")
+
+********
+Or even simpler — use the config to build a kwargs dict:
+
+from name_generator import generate_names
+from config import GeneratorConfig
+
+cfg = GeneratorConfig(vibe="fantasy", top_n=10)
+results = generate_names("Magic Portal", **{
+    k: v for k, v in cfg.to_dict().items() 
+    if k in {"sample_size", "top_n", "max_consonants", "vibe",
+             "min_length", "max_length", "require_real_word",
+             "phonetic_algorithm", "per_cluster", "seed"}
+})

@@ -1,0 +1,15 @@
+{
+  "sample_size": 30000,
+  "top_n": 30,
+  "seed": null,
+  "max_consonants": 3,
+  "vibe": "generic",
+  "min_length": 4,
+  "max_length": null,
+  "require_real_word": false,
+  "phonetic_algorithm": "metaphone",
+  "per_cluster": 1,
+  "show_clusters": false,
+  "cluster_view_max_groups": 8,
+  "cluster_view_max_per_group": 4
+}
